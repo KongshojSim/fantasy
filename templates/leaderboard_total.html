@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Total leaderboard – Fantasy{% endblock %}
+{% block content %}
+  <div class="card">
+    <h1>Total leaderboard</h1>
+
+    {% if rows|length == 0 %}
+      <p class="muted">Inga resultat inmatade ännu.</p>
+    {% else %}
+      <table>
+        <thead><tr><th>Placering</th><th>Spelare</th><th>Poäng</th></tr></thead>
+        <tbody>
+          {% for r in rows %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td>{{ r.username }}</td>
+              <td>{{ r.points }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </div>
+{% endblock %}

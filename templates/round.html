@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ round_name }} – Fantasy{% endblock %}
+{% block content %}
+  <div class="card">
+    <div class="row" style="justify-content: space-between;">
+      <div>
+        <h1 style="margin:0 0 6px 0;">{{ round_name }}</h1>
+        <div class="muted">Tippa matcher</div>
+      </div>
+      <div class="row">
+        <a class="btn" href="/my-picks/{{ round_id }}">Mina tips</a>
+        <a class="btn" href="/leaderboard/{{ round_id }}">Tabell</a>
+        {% if is_admin %}
+          <a class="btn" href="/admin/results/{{ round_id }}">Admin: Resultat</a>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if matches|length == 0 %}
+      <p class="muted" style="margin-top: 12px;">Inga matcher är inlagda för denna omgång ännu.</p>
+    {% else %}
+      <form method="post">
+        <table>
+          <thead><tr><th>Match</th><th>Tips</th></tr></thead>
+          <tbody>
+            {% for m in matches %}
+              {% set t = existing.get(m["id"]) %}
+              <tr>
+                <td><strong>{{ m["home_team"] }}</strong> – {{ m["away_team"] }}</td>
+                <td class="row">
+                  <input type="number" min="0" name="home_{{ m['id'] }}" value="{{ t[0] if t else '' }}" style="width:80px;" />
+                  <span class="muted">-</span>
+                  <input type="number" min="0" name="away_{{ m['id'] }}" value="{{ t[1] if t else '' }}" style="width:80px;" />
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <div class="row" style="margin-top: 14px;">
+          <button class="btn" type="submit">Spara tips</button>
+        </div>
+      </form>
+    {% endif %}
+  </div>
+{% endblock %}

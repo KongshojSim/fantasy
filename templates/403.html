@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}403 – Forbidden{% endblock %}
+{% block content %}
+  <div class="card">
+    <h1>403 – Åtkomst nekad</h1>
+    <p class="muted">Du är inte admin och kan därför inte använda denna sida.</p>
+    <div class="row">
+      <a class="btn" href="/lobby">Till lobby</a>
+    </div>
+  </div>
+{% endblock %}

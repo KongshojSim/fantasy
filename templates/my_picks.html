@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Mina tips – {{ round_name }}{% endblock %}
+{% block content %}
+  <div class="card">
+    <div class="row" style="justify-content: space-between;">
+      <div>
+        <h1 style="margin:0 0 6px 0;">Mina tips – {{ round_name }}</h1>
+        <div class="muted">Din sparade rad</div>
+      </div>
+      <div class="row">
+        <a class="btn" href="/round/{{ round_id }}">Tillbaka</a>
+        <a class="btn" href="/leaderboard/{{ round_id }}">Tabell</a>
+      </div>
+    </div>
+
+    {% if rows|length == 0 %}
+      <p class="muted" style="margin-top: 12px;">Du har inte sparat några tips ännu.</p>
+    {% else %}
+      <table>
+        <thead><tr><th>Match</th><th>Ditt tips</th></tr></thead>
+        <tbody>
+          {% for r in rows %}
+            <tr>
+              <td><strong>{{ r["home_team"] }}</strong> – {{ r["away_team"] }}</td>
+              <td>{{ r["home_goals"] }} - {{ r["away_goals"] }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </div>
+{% endblock %}

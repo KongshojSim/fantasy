@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Lobby – Fantasy{% endblock %}
+{% block content %}
+  <div class="card">
+    <h1>Lobby</h1>
+
+    <div class="row" style="margin-top: 10px;">
+      {% for r in rounds %}
+        <a class="btn" href="/round/{{ r.id }}">Tippa {{ r.name }}</a>
+        <a class="btn" href="/leaderboard/{{ r.id }}">Tabell {{ r.name }}</a>
+        {% if is_admin %}
+          <a class="btn" href="/admin/results/{{ r.id }}">Admin: Resultat {{ r.name }}</a>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <h3 style="margin-top: 18px;">Total</h3>
+    <div class="row">
+      <a class="btn" href="/leaderboard/total">Total leaderboard</a>
+    </div>
+
+    {% if is_admin %}
+      <h3 style="margin-top: 18px;">Admin</h3>
+      <form method="post" action="/admin/create-round" class="row">
+        <input name="round_id" placeholder="Round ID (t.ex. 2)" />
+        <input name="name" placeholder="Namn (t.ex. Omgång 2)" style="min-width: 240px;" />
+        <button class="btn" type="submit">Skapa omgång</button>
+      </form>
+      <p class="muted">Skapa omgången först. Matcher kan du lägga in i DB senare (nästa steg kan vi göra en admin-sida för matcher).</p>
+    {% endif %}
+
+    <h3 style="margin-top: 18px;">Registrerade spelare</h3>
+    <table>
+      <thead>
+        <tr><th>Spelare</th><th>Roll</th><th>Skapad</th></tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+          <tr>
+            <td>{{ u["username"] }}</td>
+            <td class="muted">{% if u["is_admin"] == 1 %}Admin{% else %}User{% endif %}</td>
+            <td class="muted">{{ u["created_at"] }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

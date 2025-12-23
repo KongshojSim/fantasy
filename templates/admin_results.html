@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Admin – Resultat {{ round_name }}{% endblock %}
+{% block content %}
+  <div class="card">
+    <div class="row" style="justify-content: space-between;">
+      <div>
+        <h1 style="margin:0 0 6px 0;">Admin – Resultat</h1>
+        <div class="muted">{{ round_name }}</div>
+      </div>
+      <div class="row">
+        <a class="btn" href="/round/{{ round_id }}">Tips</a>
+        <a class="btn" href="/leaderboard/{{ round_id }}">Tabell</a>
+      </div>
+    </div>
+
+    {% if matches|length == 0 %}
+      <p class="muted" style="margin-top: 12px;">Inga matcher att lägga in resultat på ännu.</p>
+    {% else %}
+      <form method="post">
+        <table>
+          <thead><tr><th>Match</th><th>Resultat</th></tr></thead>
+          <tbody>
+            {% for m in matches %}
+              {% set r = existing.get(m["id"]) %}
+              <tr>
+                <td><strong>{{ m["home_team"] }}</strong> – {{ m["away_team"] }}</td>
+                <td class="row">
+                  <input type="number" min="0" name="home_{{ m['id'] }}" value="{{ r[0] if r else '' }}" style="width:80px;" />
+                  <span class="muted">-</span>
+                  <input type="number" min="0" name="away_{{ m['id'] }}" value="{{ r[1] if r else '' }}" style="width:80px;" />
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <div class="row" style="margin-top: 14px;">
+          <button class="btn" type="submit">Spara resultat</button>
+        </div>
+      </form>
+    {% endif %}
+  </div>
+{% endblock %}

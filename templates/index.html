@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Start – Fantasy{% endblock %}
+{% block content %}
+  <div class="card">
+    <h1>Start</h1>
+    {% if username %}
+      <p>Du är inloggad. Gå till lobby för att tippa.</p>
+      <div class="row">
+        <a class="btn" href="/lobby">Till Lobby</a>
+        <a class="btn" href="/leaderboard/total">Total tabell</a>
+      </div>
+    {% else %}
+      <p class="muted">Registrera dig eller logga in för att spela.</p>
+      <div class="row">
+        <a class="btn" href="/register">Registrera dig</a>
+        <a class="btn" href="/login">Logga in</a>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Logga in – Fantasy{% endblock %}
+{% block content %}
+  <div class="card">
+    <h1>Logga in</h1>
+    {% if error %}<p class="muted" style="border:1px solid #7a2a2a; padding:10px; border-radius:10px;">{{ error }}</p>{% endif %}
+    <form method="post" class="row" style="flex-direction: column; align-items: stretch;">
+      <label class="muted">Användarnamn</label>
+      <input name="username" placeholder="ditt användarnamn" />
+      <div class="row">
+        <button class="btn" type="submit">Logga in</button>
+        <a class="btn" href="/register">Registrera dig</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

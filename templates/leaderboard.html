@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Tabell – {{ round_name }}{% endblock %}
+{% block content %}
+  <div class="card">
+    <div class="row" style="justify-content: space-between;">
+      <div>
+        <h1 style="margin:0 0 6px 0;">Tabell</h1>
+        <div class="muted">{{ round_name }}</div>
+      </div>
+      <div class="row">
+        <a class="btn" href="/round/{{ round_id }}">Tips</a>
+        {% if is_admin %}
+          <a class="btn" href="/admin/results/{{ round_id }}">Admin: Resultat</a>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if rows|length == 0 %}
+      <p class="muted" style="margin-top: 12px;">Inga resultat inmatade ännu (eller inga tips). Mata in resultat i admin.</p>
+    {% else %}
+      <table>
+        <thead><tr><th>Placering</th><th>Spelare</th><th>Poäng</th></tr></thead>
+        <tbody>
+          {% for r in rows %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td>{{ r.username }}</td>
+              <td>{{ r.points }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </div>
+{% endblock %}
